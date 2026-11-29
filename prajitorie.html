@@ -73,6 +73,7 @@ h1{margin:0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02e
 .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .value{font-size:17px;font-weight:700;overflow-wrap:anywhere;user-select:all;font-variant-numeric:tabular-nums}
+.value.note{user-select:auto;font-weight:600;font-style:italic;color:var(--muted)}
 .copy{flex:none;min-height:44px;min-width:100px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;
   background:var(--ink);color:var(--sand);font:800 15px var(--font)}
 .copy.done{background:var(--ok);color:#fff}
@@ -168,15 +169,14 @@ h2{margin:0;font-size:18px;font-weight:800}
         <button class="copy" type="button" id="c-sum" data-src="v-sum">Copiază</button>
       </div>
       <div class="field">
-        <div class="txt"><span class="label">Detalii plată</span><span class="value" id="v-det">Prajitorie</span></div>
-        <button class="copy" type="button" id="c-det" data-src="v-det">Copiază</button>
+        <div class="txt"><span class="label">Detalii plată</span><span class="value note" id="v-det">Scrie numele cafelei cumpărate</span></div>
       </div>
     </div>
     <div class="howto">
       <h2>Cum plătești</h2>
       <ol class="steps">
         <li>Deschide aplicația băncii tale și alege transfer nou.</li>
-        <li>Copiază pe rând datele de mai sus și lipește-le în aplicație.</li>
+        <li>Copiază pe rând datele de mai sus și lipește-le în aplicație. La detaliile plății scrie numele cafelei pe care o cumperi.</li>
         <li>Trimite plata și arată confirmarea la masa prăjitoriei.</li>
       </ol>
     </div>
