@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#E48322">
-<title>Plată prăjitorie · Conferința GCC</title>
+<title data-i18n="t">Plată prăjitorie · Conferința GCC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
@@ -34,6 +34,10 @@ body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--font);fo
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:block;height:30px;width:auto;color:var(--ink)}
 .home{display:block;border-radius:6px}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:36px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:800 13px var(--font);letter-spacing:.06em;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--orange)}
+.lang button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .home:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .dash{margin:8px 0 0;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .dash::before{content:"";flex:none;width:28px;height:2px;background:currentColor}
@@ -140,60 +144,64 @@ h2{margin:0;font-size:18px;font-weight:800}
   <div class="hero-in">
     <svg class="ring" aria-hidden="true" fill="currentColor"><use href="#gcc-mark"/></svg>
     <div class="top">
-      <a class="home" href="https://conferinta.gccollective.eu" target="_blank" rel="noopener" aria-label="GCC EU, site-ul conferinței"><svg class="logo" viewBox="0 0 493.56 153.65" aria-hidden="true" fill="currentColor"><use href="#gcc"/></svg></a>
+      <a class="home" href="https://conferinta.gccollective.eu" target="_blank" rel="noopener" aria-label="GCC EU, site-ul conferinței" data-i18n-aria="home"><svg class="logo" viewBox="0 0 493.56 153.65" aria-hidden="true" fill="currentColor"><use href="#gcc"/></svg></a>
+      <div class="lang" role="group" aria-label="Limba / Language">
+        <button type="button" data-lang="ro" lang="ro" aria-pressed="true">RO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
     </div>
-    <p class="dash">Conferința Liderilor GCC 2026</p>
-    <div class="title"><h1>O cafea Numa bună!</h1></div>
-    <p class="lede">Plătești prin transfer, direct din aplicația băncii tale.</p>
+    <p class="dash" data-i18n="dash">Conferința Liderilor GCC 2026</p>
+    <div class="title"><h1 data-i18n="h1">O cafea Numa bună!</h1></div>
+    <p class="lede" data-i18n="lede">Plătești prin transfer, direct din aplicația băncii tale.</p>
   </div>
 </header>
 
 <main class="wrap">
   <section id="detail">
     <div class="head">
-      <p class="eyebrow">Plată prin transfer</p>
+      <p class="eyebrow" data-i18n="eb">Plată prin transfer</p>
       <div class="numa"><img src="assets/numa-logo.png" alt="Logo Numa Urban Cafe" width="83" height="96"><h1 id="d-title">Numa Urban Cafe</h1></div>
       <p class="price"><b id="d-price">80</b><span>lei</span></p>
     </div>
     <div class="fields">
       <div class="field" id="f-benef">
-        <div class="txt"><span class="label">Beneficiar</span><span class="value" id="v-benef">NUMA URBAN CAFE SRL</span></div>
-        <button class="copy" type="button" id="c-benef" data-src="v-benef">Copiază</button>
+        <div class="txt"><span class="label" data-i18n="lb">Beneficiar</span><span class="value" id="v-benef">NUMA URBAN CAFE SRL</span></div>
+        <button class="copy" type="button" id="c-benef" data-src="v-benef"><span data-i18n="cp">Copiază</span></button>
       </div>
       <div class="field">
         <div class="txt"><span class="label">IBAN</span><span class="value" id="v-iban">RO29 RNCB 0048 1828 4470 0008</span></div>
-        <button class="copy" type="button" id="c-iban" data-src="v-iban">Copiază</button>
+        <button class="copy" type="button" id="c-iban" data-src="v-iban"><span data-i18n="cp">Copiază</span></button>
       </div>
       <div class="field">
-        <div class="txt"><span class="label">Sumă (lei)</span><span class="value" id="v-sum">80</span></div>
-        <button class="copy" type="button" id="c-sum" data-src="v-sum">Copiază</button>
+        <div class="txt"><span class="label" data-i18n="ls">Sumă (lei)</span><span class="value" id="v-sum">80</span></div>
+        <button class="copy" type="button" id="c-sum" data-src="v-sum"><span data-i18n="cp">Copiază</span></button>
       </div>
       <div class="field">
-        <div class="txt"><span class="label">Detalii plată</span><span class="value note" id="v-det">Scrie numele cafelei cumpărate</span></div>
+        <div class="txt"><span class="label" data-i18n="ld">Detalii plată</span><span class="value note" id="v-det" data-i18n="vd">Scrie numele cafelei cumpărate</span></div>
       </div>
     </div>
     <div class="howto">
-      <h2>Cum plătești</h2>
+      <h2 data-i18n="how">Cum plătești</h2>
       <ol class="steps">
-        <li>Deschide aplicația băncii tale și alege transfer nou.</li>
-        <li>Copiază pe rând datele de mai sus și lipește-le în aplicație. La detaliile plății scrie numele cafelei pe care o cumperi.</li>
-        <li>Trimite plata și arată confirmarea la masa prăjitoriei.</li>
+        <li data-i18n="s1">Deschide aplicația băncii tale și alege transfer nou.</li>
+        <li data-i18n="s2">Copiază pe rând datele de mai sus și lipește-le în aplicație. La detaliile plății scrie numele cafelei pe care o cumperi.</li>
+        <li data-i18n="s3">Trimite plata și arată confirmarea la masa prăjitoriei.</li>
       </ol>
     </div>
   </section>
 
 </main>
 
-<div class="marquee" role="region" aria-label="Valorile GCC EU">
-  <p class="sr-only">Integritatea Evangheliei · Conectare relațională · Grijă intențională · Aplicare contextualizată · Pluralitate sănătoasă · Accent pe Împărăție · Biserica Sănătoasă · GCC EU 2026</p>
-  <div class="mq-track" aria-hidden="true"><div class="mq-run"><span class="mq-i">Integritatea Evangheliei<span class="mq-dot">◦</span></span><span class="mq-i g">Conectare relațională<span class="mq-dot">◦</span></span><span class="mq-i">Grijă intențională<span class="mq-dot">◦</span></span><span class="mq-i g">Aplicare contextualizată<span class="mq-dot">◦</span></span><span class="mq-i">Pluralitate sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">Accent pe Împărăție<span class="mq-dot">◦</span></span><span class="mq-i">Biserica Sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span><span class="mq-i">Integritatea Evangheliei<span class="mq-dot">◦</span></span><span class="mq-i g">Conectare relațională<span class="mq-dot">◦</span></span><span class="mq-i">Grijă intențională<span class="mq-dot">◦</span></span><span class="mq-i g">Aplicare contextualizată<span class="mq-dot">◦</span></span><span class="mq-i">Pluralitate sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">Accent pe Împărăție<span class="mq-dot">◦</span></span><span class="mq-i">Biserica Sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span></div><div class="mq-run"><span class="mq-i">Integritatea Evangheliei<span class="mq-dot">◦</span></span><span class="mq-i g">Conectare relațională<span class="mq-dot">◦</span></span><span class="mq-i">Grijă intențională<span class="mq-dot">◦</span></span><span class="mq-i g">Aplicare contextualizată<span class="mq-dot">◦</span></span><span class="mq-i">Pluralitate sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">Accent pe Împărăție<span class="mq-dot">◦</span></span><span class="mq-i">Biserica Sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span><span class="mq-i">Integritatea Evangheliei<span class="mq-dot">◦</span></span><span class="mq-i g">Conectare relațională<span class="mq-dot">◦</span></span><span class="mq-i">Grijă intențională<span class="mq-dot">◦</span></span><span class="mq-i g">Aplicare contextualizată<span class="mq-dot">◦</span></span><span class="mq-i">Pluralitate sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">Accent pe Împărăție<span class="mq-dot">◦</span></span><span class="mq-i">Biserica Sănătoasă<span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span></div></div>
+<div class="marquee" role="region" aria-label="Valorile GCC EU" data-i18n-aria="mq">
+  <p class="sr-only" data-i18n="mqsr">Integritatea Evangheliei · Conectare relațională · Grijă intențională · Aplicare contextualizată · Pluralitate sănătoasă · Accent pe Împărăție · Biserica Sănătoasă · GCC EU 2026</p>
+  <div class="mq-track" aria-hidden="true"><div class="mq-run"><span class="mq-i"><span data-i18n="v0">Integritatea Evangheliei</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v1">Conectare relațională</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v2">Grijă intențională</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v3">Aplicare contextualizată</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v4">Pluralitate sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v5">Accent pe Împărăție</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v6">Biserica Sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v0">Integritatea Evangheliei</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v1">Conectare relațională</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v2">Grijă intențională</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v3">Aplicare contextualizată</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v4">Pluralitate sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v5">Accent pe Împărăție</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v6">Biserica Sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span></div><div class="mq-run"><span class="mq-i"><span data-i18n="v0">Integritatea Evangheliei</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v1">Conectare relațională</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v2">Grijă intențională</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v3">Aplicare contextualizată</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v4">Pluralitate sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v5">Accent pe Împărăție</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v6">Biserica Sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v0">Integritatea Evangheliei</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v1">Conectare relațională</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v2">Grijă intențională</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v3">Aplicare contextualizată</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v4">Pluralitate sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g"><span data-i18n="v5">Accent pe Împărăție</span><span class="mq-dot">◦</span></span><span class="mq-i"><span data-i18n="v6">Biserica Sănătoasă</span><span class="mq-dot">◦</span></span><span class="mq-i g">GCC EU 2026<span class="mq-dot">◦</span></span></div></div>
 </div>
 
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-l">
       <svg class="logo" viewBox="0 0 493.56 153.65" role="img" aria-label="GCC EU" fill="currentColor"><use href="#gcc"/></svg>
-      <p>Conferința Liderilor GCC 2026 · Biserica Sănătoasă</p>
+      <p data-i18n="foot">Conferința Liderilor GCC 2026 · Biserica Sănătoasă</p>
       <p><a href="https://conferinta.gccollective.eu" target="_blank" rel="noopener">conferinta.gccollective.eu ↗</a></p>
     </div>
     <div class="foot-r">
@@ -209,16 +217,60 @@ h2{margin:0;font-size:18px;font-weight:800}
 </footer>
 
 <script>
+const EN = {
+  t: "Coffee payment · GCC Conference",
+  dash: "GCC Leaders Conference 2026",
+  h1: "A Numa good coffee!",
+  lede: "Pay by bank transfer, straight from your banking app.",
+  eb: "Bank transfer",
+  lb: "Beneficiary",
+  ls: "Amount (lei)",
+  ld: "Payment reference",
+  vd: "Write the name of the coffee you bought",
+  cp: "Copy",
+  how: "How to pay",
+  s1: "Open your banking app and start a new transfer.",
+  s2: "Copy the details above one by one and paste them into the app. In the payment reference, write the name of the coffee you are buying.",
+  s3: "Send the payment and show the confirmation at the coffee stand.",
+  v0: "Gospel integrity", v1: "Relational connection", v2: "Intentional care",
+  v3: "Contextual application", v4: "Healthy plurality", v5: "Kingdom focus", v6: "Healthy Church",
+  mqsr: "Gospel integrity · Relational connection · Intentional care · Contextual application · Healthy plurality · Kingdom focus · Healthy Church · GCC EU 2026",
+  foot: "GCC Leaders Conference 2026 · Healthy Church",
+  cpd: "Copied", sel: "Selected",
+  a_home: "GCC EU, conference website", a_mq: "GCC EU values"
+};
+const RO_EXTRA = { cpd: "Copiat", sel: "Selectat" };
+const RO = {};
+document.querySelectorAll("[data-i18n]").forEach(el => { RO[el.dataset.i18n] = el.textContent; });
+document.querySelectorAll("[data-i18n-aria]").forEach(el => { RO["a_" + el.dataset.i18nAria] = el.getAttribute("aria-label"); });
+let LANG = "ro";
+const T = k => (LANG === "en" ? EN[k] : (RO[k] ?? RO_EXTRA[k]));
+function setLang(l){
+  LANG = l === "en" ? "en" : "ro";
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", T("a_" + el.dataset.i18nAria)); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  document.querySelectorAll(".copy").forEach(b => b.classList.remove("done"));
+  try { localStorage.setItem("lang", LANG); } catch(e) {}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let start = null;
+try { start = localStorage.getItem("lang"); } catch(e) {}
+if (!start) start = (navigator.language || "ro").toLowerCase().startsWith("ro") ? "ro" : "en";
+if (start === "en") setLang("en");
+</script>
+<script>
 const $ = id => document.getElementById(id);
 document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
   const el = $(btn.dataset.src);
   let text = el.textContent;
   if (btn.dataset.src === "v-iban") text = text.replace(/\s/g,"");
-  const ok = () => { btn.textContent = "Copiat"; btn.classList.add("done"); };
+  const ok = () => { btn.querySelector("span").textContent = T("cpd"); btn.classList.add("done"); };
   const fallback = () => {
     const r = document.createRange(); r.selectNodeContents(el);
     const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    btn.textContent = "Selectat";
+    btn.querySelector("span").textContent = T("sel");
   };
   try { navigator.clipboard.writeText(text).then(ok, fallback); } catch(e){ fallback(); }
 }));
